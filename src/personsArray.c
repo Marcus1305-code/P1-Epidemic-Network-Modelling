@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#define max_length  100;
+#define max_length 30
 
 enum seir {
     susceptible,
@@ -16,33 +16,16 @@ struct person {
     int degree;
 };
 
-int scan_file(FILE *f, int *number_of_people, int *number_of_edges, struct person *persons) {
-
+struct person* scan_file(FILE *f) {
+    int number_of_people, number_of_edges;
     int index = 0;
-    int count = 0;
-    int ch;
-    int last_char = '\n';
-
-    while ((ch = fgetc(f)) != EOF) {
-        if (ch == '\n') {
-            count++;
-        }
-        last_char = ch;
+    fscanf(f, "%d, %d", &number_of_people, &number_of_edges);
+    struct person *persons = malloc(sizeof(struct person) * number_of_edges);
+    if (persons == NULL) {
+        printf("can't allocate memory");
+        exit(1);
     }
-    if (last_char != '\n') {
-        count++;
-    }
-    rewind(f);
 
-
-    return count;
-}
-struct person *file_info(FILE *f, int count, int *number_of_people, int *number_of_edges) {
-    int index = 0;
-    struct person *persons;
-    persons = malloc(sizeof(*persons) * count);
-
-    fscanf(f, "%d, %d", number_of_people, number_of_edges);
     while (fscanf(f, "%s, %d, %s, %d, %d", persons[index].name, &persons[index].state,
         persons[index].name2, &persons[index].state2, &persons[index].degree) == 5) {
         index++;
