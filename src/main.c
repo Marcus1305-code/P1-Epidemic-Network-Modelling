@@ -1,6 +1,12 @@
 #include <stdio.h>
-#include "main.h"
+#include "fileReader.h"
+#include "graphvizOutputFile.h"
+#include "inputParameter.h"
+#include "personsArray.h"
+#include "preventiveMeasure.h"
+#include "procesData.h"
+
 int main() {
-    test_input();
+    
     return 0;
 }

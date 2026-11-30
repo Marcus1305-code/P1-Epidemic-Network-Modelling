@@ -1,0 +1,4 @@
+#ifndef GRAPHVIZ_OUTPUT_FILE_H
+#define GRAPHVIZ_OUTPUT_FILE_H
+
+#endif
