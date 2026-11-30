@@ -9,6 +9,5 @@ void read_file(int *transmission, int *recovery, int *incubation) {
 
     printf("incubation rate\n");
     scanf("%d", incubation);
-
 }
 
