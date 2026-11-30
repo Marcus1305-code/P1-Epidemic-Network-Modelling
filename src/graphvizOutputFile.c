@@ -1,4 +1,16 @@
 #include <stdio.h>
-void test_input(void) {
-    printf("hej");
+#include "personsArray.h"
+//vi skal ha en string med en farve navn
+//struct farve
+//struct navn
+//struct osv.
+void test_input(FILE *f, struct person *persons, int size) {
+    fprintf(f, "graph epidemic network {\n");
+    fprintf(f, "node[shape=circle]\n");
+    for (int i = 0; i < size; i++) {
+        fprintf(f, "%s -- %s[penwidth=%d label=%s color=%d]\n", persons[i].id, persons[i].id,
+            persons[i].id, persons[i].id, persons[i].id);
+    }
+    fprintf(f, "}");
+
 }
