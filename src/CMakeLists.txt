@@ -1,7 +1,9 @@
-add_executable(main main.c)
-add_executable(fileReader fileReader.c)
-add_executable(graphvizOutputFile graphvizOutputFile.c)
-add_executable(inputParameter inputParameter.c)
-add_executable(personArray personsArray.c)
-add_executable(preventiveMeasure preventiveMeasure.c)
-add_executable(procesData procesData.c)
+add_executable(EpidemicNetwork
+        main.c
+        fileReader.c
+        graphvizOutputFile.c
+        inputParameter.c
+        personsArray.c
+        preventiveMeasure.c
+        procesData.c
+)
