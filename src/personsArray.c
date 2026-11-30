@@ -14,7 +14,6 @@ struct person {
     char name2[max_length];
     enum seir state2;
     int degree;
-
 };
 
 int scan_file(FILE *f, int *number_of_people, int *number_of_edges, struct person *persons) {
@@ -24,7 +23,7 @@ int scan_file(FILE *f, int *number_of_people, int *number_of_edges, struct perso
     int ch;
     int last_char = '\n';
 
-    while (ch = fgetc(file) != EOF) {
+    while ((ch = fgetc(f)) != EOF) {
         if (ch == '\n') {
             count++;
         }
@@ -35,13 +34,18 @@ int scan_file(FILE *f, int *number_of_people, int *number_of_edges, struct perso
     }
     rewind(f);
 
-    struct person *persons = malloc(sizeof(&persons) * count);
+
+    return count;
+}
+struct person *file_info(FILE *f, int count, int *number_of_people, int *number_of_edges) {
+    int index = 0;
+    struct person *persons;
+    persons = malloc(sizeof(*persons) * count);
 
     fscanf(f, "%d, %d", number_of_people, number_of_edges);
-    while (1) {
-        fscanf(f, "%s, %d, %s, %d, %d", persons[index].name, &persons[index].state,
-        persons[index].name2, &persons[index].state2, &persons[index].degree);
+    while (fscanf(f, "%s, %d, %s, %d, %d", persons[index].name, &persons[index].state,
+        persons[index].name2, &persons[index].state2, &persons[index].degree) == 5) {
         index++;
     }
-    return count;
+    return persons;
 }
