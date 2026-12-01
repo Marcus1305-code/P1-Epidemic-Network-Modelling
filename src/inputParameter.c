@@ -1,13 +1,14 @@
 #include <stdio.h>
 
-void read_file(int *transmission, int *recovery, int *incubation) {
+void read_file(double *transmission, double *recovery, double *incubation, double *probability_of_infection) {
     printf("transmission probability\n");
-    scanf(" %d", transmission);
+    scanf(" %lf", transmission);
 
     printf("recovery rate\n");
-    scanf ("%d", recovery);
+    scanf ("%lf", recovery);
 
     printf("incubation rate\n");
-    scanf("%d", incubation);
+    scanf("%lf", incubation);
+
 }
 

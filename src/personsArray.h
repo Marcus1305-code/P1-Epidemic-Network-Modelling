@@ -16,6 +16,8 @@ struct person {
     char name2[max_length];
     enum seir state2;
     int degree;
+    int hazard;
+    int exposed_day;
 };
 
 struct person *scan_file(FILE *f);

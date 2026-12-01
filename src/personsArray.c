@@ -14,6 +14,8 @@ struct person {
     char name2[max_length];
     enum seir state2;
     int degree;
+    int hazard;
+    int exposed_day;
 };
 
 struct person* scan_file(FILE *f, int *number_of_people, int *number_of_edges) {
@@ -33,9 +35,9 @@ struct person* scan_file(FILE *f, int *number_of_people, int *number_of_edges) {
     return persons;
 }
 //indlæsning af tal og gemme dem i variabler
-int calc_for_states(int size, struct person *persons, int *susceptible_count, int *exposed_count,
+void calc_for_states(int size, struct person *persons, int *susceptible_count, int *exposed_count,
                     int *infection_count, int *recovered_count) {
-    int maxima = 0;
+    //mangler at der er på addressen istead for at flytte pointer addressen
     for (int i = 0; i < size; i++) {
         switch (persons[i].state) {
             case susceptible:
@@ -52,5 +54,4 @@ int calc_for_states(int size, struct person *persons, int *susceptible_count, in
                 break;
         }
     }
-    return maxima;
 }
