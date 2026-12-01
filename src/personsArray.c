@@ -16,11 +16,11 @@ struct person {
     int degree;
 };
 
-struct person* scan_file(FILE *f) {
-    int number_of_people, number_of_edges;
+struct person* scan_file(FILE *f, int *number_of_people, int *number_of_edges) {
+
     int index = 0;
-    fscanf(f, "%d, %d", &number_of_people, &number_of_edges);
-    struct person *persons = malloc(sizeof(struct person) * number_of_edges);
+    fscanf(f, "%d, %d", number_of_people, number_of_edges);
+    struct person *persons = malloc(sizeof(struct person) * *number_of_edges);
     if (persons == NULL) {
         printf("can't allocate memory");
         exit(1);
@@ -31,4 +31,26 @@ struct person* scan_file(FILE *f) {
         index++;
     }
     return persons;
+}
+//indlæsning af tal og gemme dem i variabler
+int calc_for_states(int size, struct person *persons, int *susceptible_count, int *exposed_count,
+                    int *infection_count, int *recovered_count) {
+    int maxima = 0;
+    for (int i = 0; i < size; i++) {
+        switch (persons[i].state) {
+            case susceptible:
+                susceptible_count++;
+                break;
+            case exposed:
+                exposed_count++;
+                break;
+            case infected:
+                infection_count++;
+                break;
+            case recovered:
+                recovered_count++;
+                break;
+        }
+    }
+    return maxima;
 }
