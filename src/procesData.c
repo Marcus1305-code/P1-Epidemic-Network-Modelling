@@ -44,15 +44,13 @@ double calc_of_prediction(int susceptible_count, int exposed_count, int infectio
         //skal bruge calc_of_probability_of_getting_infectious flere gange-
         //til at udregne chance for at bruge syg i en bestemt tid
     }
-
-
     return 0;
 }
 //skal ha en tidsstyring af revocerd og infectioned og exposed altså hvor lægde de er i forskellige steder
 
 
 //overvej og brug size istead for antal af personer da den indholder alle conections
-//lige nu udregner den chance for at blive syg
+//lige nu udregner den chance for at blive syg og små bare bruge degree hvis jeg forstår det rigtigt
 double calc_of_probability_of_getting_infectious(struct person *persons, int number_of_people,
                                                  double transmission) {
     double lambda;
@@ -88,7 +86,9 @@ double calc_of_beta(struct person *persons, int size, double probability_of_infe
 }
 
 int maxima_of_infected_individuals(struct person *persons, int time) {
+    int maxima = 0;
     for (int i = 0; i < time; i++) {
 
     }
+    return maxima;
 }
