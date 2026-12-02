@@ -29,13 +29,13 @@ struct connection {
 
 void add_connection(struct node *node, int node1, int node2, int weight);
 
-struct node *scv_scan(FILE *f, int *n_node, int *n_edges) {
-    struct node *node = malloc(sizeof(struct node) * *n_node);
+struct node *scv_scan(FILE *f, int n_node, int n_edges) {
+    struct node *node = malloc(sizeof(struct node) * n_node);
     if (node == NULL) {
         fclose(f);
         exit(1);
     }
-    for (int i = 0; i < *n_node; i++) {
+    for (int i = 0; i < n_node; i++) {
         node[i].node_id = i + 1;
         node[i].degree = 0;
         node[i].strength = 0;
@@ -61,7 +61,7 @@ struct node *scv_scan(FILE *f, int *n_node, int *n_edges) {
 
     while (token != NULL) {
         if (sscanf(token, "%d", &id) == 1) {
-            if (id >= 1 && id <= *n_node) {
+            if (id >= 1 && id <= n_node) {
                 node[id - 1].state = infected;
             }
         }
@@ -71,17 +71,17 @@ struct node *scv_scan(FILE *f, int *n_node, int *n_edges) {
 
 
     int node1, node2, weight;
-    struct edge *edge = malloc(sizeof(struct edge) * *n_edges);
+    struct edge *edge = malloc(sizeof(struct edge) * n_edges);
     if (edge == NULL) {
-        for (int i = 0; i < *n_node; i++) {
+        for (int i = 0; i < n_node; i++) {
             free(node[i].connection);
         }
         free(node);
         fclose(f);
         exit(1);
     }
-
-    for (int i = 0; i < *n_edges; i++) {
+    // overvej at fjerne det
+    for (int i = 0; i < n_edges; i++) {
         fscanf(f, "%d,%d,%d", &node1, &node2, &weight);
 
         edge[i].node1 = node1;
@@ -113,4 +113,3 @@ void add_connection(struct node *node, int node1, int node2, int weight) {
     node[b].degree++;
     node[b].strength += weight;
 }
-

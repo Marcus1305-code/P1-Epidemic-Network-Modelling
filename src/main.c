@@ -9,7 +9,6 @@
 
 int main() {
     double transmission_rate, recovery_rate, incubation_rate;
-    int number_of_edges, duration_of_exposed, duration_of_infected;
     double lambda = 0;
     read_file(&transmission_rate, &recovery_rate, &incubation_rate);
     int n_node, n_edges;
