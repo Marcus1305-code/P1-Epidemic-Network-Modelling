@@ -29,15 +29,7 @@ struct connection {
 
 void add_connection(struct node *node, int node1, int node2, int weight);
 
-struct node *scv_scan(int *n_node, int *n_edges) {
-    FILE *f = fopen("network_07_25nodes.csv", "r");
-    if (f == NULL) {
-        exit(1);
-    }
-    fscanf(f, "[nodes]\n");
-    fscanf(f, "%d, %d\n", n_node, n_edges);
-
-    //-----
+struct node *scv_scan(FILE *f, int *n_node, int *n_edges) {
     struct node *node = malloc(sizeof(struct node) * *n_node);
     if (node == NULL) {
         fclose(f);

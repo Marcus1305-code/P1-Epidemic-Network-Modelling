@@ -1,16 +1,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-
+#include "graphvizOutputFile.h"
 #include "personsArray.h"
 #include "inputParameter.h"
 
 void calc_of_probability_of_getting_infectious(struct node *node, int number_of_people,
-                                                 double transmission, double infected_pro[]);
+                                               double transmission_rate, double infected_pro[]);
 void calc_for_states(int number_of_people, struct node *node, int *susceptible_count, int *exposed_count,
                     int *infection_count, int *recovered_count, int timet);
 void calc_of_prediction(double lambda, struct node *node, int number_of_people,
-                          double transmission, double infected_pro[]) {
+                          double transmission_rate, double infected_pro[], int incubation_rate, int recovery_rate) {
 
     FILE *fpw = fopen("chatgpt_data.txt", "w");
     srand((unsigned int)time(NULL));
@@ -19,7 +19,7 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
     int infection_count[14] = {0};
     int recovered_count[14] = {0};
     for (int t = 0; t < 14; t++) {
-        calc_of_probability_of_getting_infectious(node, number_of_people, transmission, infected_pro);
+        calc_of_probability_of_getting_infectious(node, number_of_people, transmission_rate, infected_pro);
         for (int i = 0; i < number_of_people; i++) {
             int chance = (int)(infected_pro[i] * 100);
             int transmission_prob = rand() % 100 + 1;
@@ -33,7 +33,7 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
 
         for (int i = 0; i < number_of_people; i++) {
             if (node[i].state == exposed) {
-                if (t - node[i].current_day >= 5) {
+                if (t - node[i].current_day >= incubation_rate) {
                     node[i].state = infected;
                     node[i].current_day = t;
                 }
@@ -42,7 +42,7 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
 
         for (int i = 0; i < number_of_people; i++) {
             if (node[i].state == infected) {
-                if (t - node[i].current_day >= 5) {
+                if (t - node[i].current_day >= recovery_rate) {
                     node[i].state = recovered;
                 }
             }
@@ -50,12 +50,19 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
         calc_for_states(number_of_people, node, susceptible_count, exposed_count, infection_count,
             recovered_count, t);
         fprintf(fpw, "%d %d %d %d\n", susceptible_count[t], exposed_count[t], infection_count[t], recovered_count[t]);
+        char filename[30];
+        sprintf(filename, "day_%d.dot", t);
+        FILE *fa = fopen(filename, "w");
+        if (fa != NULL) {
+            test_input(fa, node, number_of_people, t);
+            fclose(fa);
+        }
     }
     fclose(fpw);
 }
 
 void calc_of_probability_of_getting_infectious(struct node *node, int number_of_people,
-                                               double transmission, double infected_pro[]) {
+                                               double transmission_rate, double infected_pro[]) {
     double lambda = 0.0;
     for (int i = 0; i < number_of_people; i++) {
         lambda = 0.0;
@@ -65,7 +72,7 @@ void calc_of_probability_of_getting_infectious(struct node *node, int number_of_
                 lambda += node[i].connection[j].weight;
             }
         }
-        infected_pro[i] = lambda * transmission;
+        infected_pro[i] = lambda * transmission_rate;
     }
 }
 
@@ -104,9 +111,10 @@ int maxima_of_infected_individuals() {
     int temp = 0;
     for (int i = 0; i < 14; i++) {
         fscanf(f, "%d %d %d %d", &sus[i], &exp[i], &inf[i], &rec[i]);
-        if (inf[i] <= temp) {
+        if (inf[i] > temp) {
             temp = inf[i];
         }
     }
+    fclose(f);
     return temp;
 }

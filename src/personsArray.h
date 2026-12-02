@@ -28,7 +28,7 @@ struct connection {
     int weight;
 };
 
-struct node *scv_scan(int *n_node, int *n_edges);
+struct node *scv_scan(FILE *f, int n_node, int n_edges);
 
 
 #endif

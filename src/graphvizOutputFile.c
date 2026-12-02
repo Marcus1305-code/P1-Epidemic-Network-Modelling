@@ -1,17 +1,31 @@
 #include <stdio.h>
 #include "personsArray.h"
-//vi skal ha en string med en farve navn
-//struct farve
-//struct navn
-//struct osv.
 
-void test_input(FILE *f, struct node *node, int size) {
-    fprintf(f, "graph epidemic network {\n");
-    fprintf(f, "node[shape=circle]\n");
-    for (int i = 0; i < size; i++) {
-        fprintf(f, "%s -- %s[penwidth=%d label=%s color=%d]\n", node[i].node_id, node[i].connection[i].node_id,
-            node[i].connection->weight, node[i].state, node[]);
+void test_input(FILE *f, struct node *node, int n_nodes, int time) {
+    fprintf(f, "graph epidemic network day: %d {\n", time + 1);
+    fprintf(f, "node[shape=circle, style=filled]\n");
+    for (int i = 0; i < n_nodes; i++) {
+        switch (node[i].state){
+            case susceptible:
+                fprintf(f, "%d[label= S, color=white]\n", node[i].node_id);
+                break;
+            case exposed:
+                fprintf(f, "%d[label= E, color=orange]\n", node[i].node_id);
+                break;
+            case infected:
+                fprintf(f, "%d[label = I, color=red]\n", node[i].node_id);
+                break;
+            case recovered:
+                fprintf(f, "%d[label = R, color=green]\n", node[i].node_id);
+                break;
+        }
+        for (int j = 0; j < node[i].degree; j++) {
+            if (node[i].node_id < node[i].connection[j].node_id) {
+                fprintf(f, "%d -- %d[label = weight: %d]\n", node[i].node_id, node[i].connection[j].node_id,
+                node[i].connection[j].weight);
+            }
+        }
     }
     fprintf(f, "}");
-
+    fclose(f);
 }
