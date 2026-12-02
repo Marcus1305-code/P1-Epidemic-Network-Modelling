@@ -1,94 +1,112 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 #include "personsArray.h"
 #include "inputParameter.h"
 
-double calc_of_probability_of_getting_infectious(struct person *persons, int number_of_people,
-                                                 double transmission);
-double calc_of_prediction(int susceptible_count, int exposed_count, int infection_count, int recovered_count,
-                          int time, double lambda, struct person *persons) {
+void calc_of_probability_of_getting_infectious(struct node *node, int number_of_people,
+                                                 double transmission, double infected_pro[]);
+void calc_for_states(int number_of_people, struct node *node, int *susceptible_count, int *exposed_count,
+                    int *infection_count, int *recovered_count, int timet);
+void calc_of_prediction(double lambda, struct node *node, int number_of_people,
+                          double transmission, double infected_pro[]) {
 
-// skal ha loop hvor der kan ændres i struction kommer nok til at være en hjælpe function
+    FILE *fpw = fopen("chatgpt_data.txt", "w");
     srand((unsigned int)time(NULL));
-    double p = 0;
-    int chance = (int)(lambda * 100);
-    int transmission_prob;
-    for (int i = 0; i < time; i++) {
-        transmission_prob = rand() % chance + 1;
-
-        if (persons[i].state == 0 && persons[i].state2 == 2) {
-            if (transmission_prob <= chance) {
-                persons[i].state = 1;
-                susceptible_count--;
-                //skal måske slette persons[i].exposed_day
-                persons[i].exposed_day = 5;
-            }
-        }
-        //skal tælle ned hver gang der er en iteration af i
-        for (int j = 5; j > 0; j--) {
-            //skal frigive vores exposed state og gøre ham til infected
-            if (j == 0) {
-                persons[j].state = 2;
-            }
-        }
-        // skal måske laves til en else if
-        if (persons[i].state == 2 && persons[i].state2 == 0) {
-            if (transmission_prob <= chance) {
-                persons[i].state2 = 1;
-                susceptible_count--;
+    int susceptible_count[14] = {0};
+    int exposed_count[14] = {0};
+    int infection_count[14] = {0};
+    int recovered_count[14] = {0};
+    for (int t = 0; t < 14; t++) {
+        calc_of_probability_of_getting_infectious(node, number_of_people, transmission, infected_pro);
+        for (int i = 0; i < number_of_people; i++) {
+            int chance = (int)(infected_pro[i] * 100);
+            int transmission_prob = rand() % 100 + 1;
+            if (node[i].state == susceptible) {
+                if (transmission_prob <= chance) {
+                    node[i].state = exposed;
+                    node[i].current_day = t;
+                }
             }
         }
 
-        //vi skal lave et loop som en duration for de forskellige det gøres ved et loop her i
-        //skal bruge calc_of_probability_of_getting_infectious flere gange-
-        //til at udregne chance for at bruge syg i en bestemt tid
+        for (int i = 0; i < number_of_people; i++) {
+            if (node[i].state == exposed) {
+                if (t - node[i].current_day >= 5) {
+                    node[i].state = infected;
+                    node[i].current_day = t;
+                }
+            }
+        }
+
+        for (int i = 0; i < number_of_people; i++) {
+            if (node[i].state == infected) {
+                if (t - node[i].current_day >= 5) {
+                    node[i].state = recovered;
+                }
+            }
+        }
+        calc_for_states(number_of_people, node, susceptible_count, exposed_count, infection_count,
+            recovered_count, t);
+        fprintf(fpw, "%d %d %d %d\n", susceptible_count[t], exposed_count[t], infection_count[t], recovered_count[t]);
     }
-    return 0;
+    fclose(fpw);
 }
-//skal ha en tidsstyring af revocerd og infectioned og exposed altså hvor lægde de er i forskellige steder
 
-
-//overvej og brug size istead for antal af personer da den indholder alle conections
-//lige nu udregner den chance for at blive syg og små bare bruge degree hvis jeg forstår det rigtigt
-double calc_of_probability_of_getting_infectious(struct person *persons, int number_of_people,
-                                                 double transmission) {
-    double lambda;
+void calc_of_probability_of_getting_infectious(struct node *node, int number_of_people,
+                                               double transmission, double infected_pro[]) {
+    double lambda = 0.0;
     for (int i = 0; i < number_of_people; i++) {
-        if ((persons[i].state == 0 && persons[i].state2 == 2) ||
-            (persons[i].state == 2 && persons[i].state2 == 0)) {
-            persons[i].hazard += 1;
-            lambda = persons[i].hazard * transmission;
-            } else {
-                persons[i].hazard = 0;
+        lambda = 0.0;
+        for (int j = 0; j < node[i].degree; j++) {
+            int test_state = node[node[i].connection[j].node_id - 1].state;
+            if (test_state == infected) {
+                lambda += node[i].connection[j].weight;
             }
+        }
+        infected_pro[i] = lambda * transmission;
     }
-    return lambda;
 }
 
-double avg_calc_of_degree(struct person *persons, int size) {
-    double avg = 0;
-    int count = 0;
-    for (int i = 0; i < size; i++) {
-        avg = persons[i].degree;
-        count++;
+void calc_for_states(int number_of_people, struct node *node, int *susceptible_count, int *exposed_count,
+                    int *infection_count, int *recovered_count, int timet) {
+    susceptible_count[timet] = 0;
+    exposed_count[timet] = 0;
+    infection_count[timet] = 0;
+    recovered_count[timet] = 0;
+    //tæller alle spefice dage
+    int t = timet;
+    for (int i = 0; i < number_of_people; i++) {
+        switch (node[i].state) {
+            case susceptible:
+                susceptible_count[t] += 1;
+                break;
+            case exposed:
+                exposed_count[t] += 1;
+                break;
+            case infected:
+                infection_count[t] += 1;
+                break;
+            case recovered:
+                recovered_count[t] += 1;
+                break;
+        }
     }
-    // c værdi
-    return avg / count;
-}
-//ved ikke om er relevant
-double calc_of_beta(struct person *persons, int size, double probability_of_infection) {
-    double beta = 0;
-    double c = 0;
-    c = avg_calc_of_degree(persons, size);
-    beta = c * probability_of_infection;
-    return beta;
 }
 
-int maxima_of_infected_individuals(struct person *persons, int time) {
-    int maxima = 0;
-    for (int i = 0; i < time; i++) {
-
+int maxima_of_infected_individuals() {
+    FILE *f = fopen("chatgpt_data.txt", "r");
+    int sus[14] = {0};
+    int exp[14] = {0};
+    int inf[14] = {0};
+    int rec[14] = {0};
+    int temp = 0;
+    for (int i = 0; i < 14; i++) {
+        fscanf(f, "%d %d %d %d", &sus[i], &exp[i], &inf[i], &rec[i]);
+        if (inf[i] <= temp) {
+            temp = inf[i];
+        }
     }
-    return maxima;
+    return temp;
 }

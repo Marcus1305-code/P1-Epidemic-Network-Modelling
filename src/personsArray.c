@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #define max_length 30
 
 enum seir {
@@ -8,50 +9,116 @@ enum seir {
     infected,
     recovered
 };
-struct person {
-    char name[max_length];
+
+struct node {
+    int node_id;
     enum seir state;
-    char name2[max_length];
-    enum seir state2;
+    struct connection *connection;
     int degree;
-    int hazard;
-    int exposed_day;
+    int strength;
+};
+struct edge {
+    int node1;
+    int node2;
+    int weight;
+};
+struct connection {
+    int node_id;
+    int weight;
 };
 
-struct person* scan_file(FILE *f, int *number_of_people, int *number_of_edges) {
+void add_connection(struct node *node, int node1, int node2, int weight);
 
-    int index = 0;
-    fscanf(f, "%d, %d", number_of_people, number_of_edges);
-    struct person *persons = malloc(sizeof(struct person) * *number_of_edges);
-    if (persons == NULL) {
-        printf("can't allocate memory");
+struct node *scv_scan(int *n_node, int *n_edges) {
+    FILE *f = fopen("network_07_25nodes.csv", "r");
+    if (f == NULL) {
+        exit(1);
+    }
+    fscanf(f, "[nodes]\n");
+    fscanf(f, "%d, %d\n", n_node, n_edges);
+
+    //-----
+    struct node *node = malloc(sizeof(struct node) * *n_node);
+    if (node == NULL) {
+        fclose(f);
+        exit(1);
+    }
+    for (int i = 0; i < *n_node; i++) {
+        node[i].node_id = i + 1;
+        node[i].degree = 0;
+        node[i].strength = 0;
+        node[i].state = susceptible;
+        node[i].connection = malloc(sizeof(struct connection) * 10);
+        if (node[i].connection == NULL) {
+            for (int j = 0; j < i; j++) {
+                free(node[j].connection);
+            }
+            free(node);
+            fclose(f);
+            exit(1);
+        }
+    }
+
+    fscanf(f, "[initial_infected]");
+    int id;
+    char line[1024];
+    fgets(line, sizeof(line), f);
+    fgets(line, sizeof(line), f);
+
+    char *token = strtok(line, ",");
+
+    while (token != NULL) {
+        if (sscanf(token, "%d", &id) == 1) {
+            if (id >= 1 && id <= *n_node) {
+                node[id - 1].state = infected;
+            }
+        }
+        token = strtok(NULL, ",");
+    }
+    fscanf(f, "[edges]");
+
+
+    int node1, node2, weight;
+    struct edge *edge = malloc(sizeof(struct edge) * *n_edges);
+    if (edge == NULL) {
+        for (int i = 0; i < *n_node; i++) {
+            free(node[i].connection);
+        }
+        free(node);
+        fclose(f);
         exit(1);
     }
 
-    while (fscanf(f, "%s, %d, %s, %d, %d", persons[index].name, &persons[index].state,
-        persons[index].name2, &persons[index].state2, &persons[index].degree) == 5) {
-        index++;
+    for (int i = 0; i < *n_edges; i++) {
+        fscanf(f, "%d,%d,%d", &node1, &node2, &weight);
+
+        edge[i].node1 = node1;
+        edge[i].node2 = node2;
+        edge[i].weight = weight;
+
+        add_connection(node, node1, node2, weight);
     }
-    return persons;
+    fclose(f);
+    free(edge);
+    return node;
 }
-//indlæsning af tal og gemme dem i variabler
-void calc_for_states(int size, struct person *persons, int *susceptible_count, int *exposed_count,
-                    int *infection_count, int *recovered_count) {
-    //mangler at der er på addressen istead for at flytte pointer addressen
-    for (int i = 0; i < size; i++) {
-        switch (persons[i].state) {
-            case susceptible:
-                susceptible_count++;
-                break;
-            case exposed:
-                exposed_count++;
-                break;
-            case infected:
-                infection_count++;
-                break;
-            case recovered:
-                recovered_count++;
-                break;
-        }
-    }
+
+void add_connection(struct node *node, int node1, int node2, int weight) {
+    int a = node1 - 1;
+    int b = node2 - 1;
+
+    int i = node[a].degree;
+
+    node[a].connection[i].node_id = node2;
+    node[a].connection[i].weight = weight;
+    node[a].degree++;
+    node[a].strength += weight;
+
+    i = node[b].degree;
+
+    node[b].connection[i].node_id = node1;
+    node[b].connection[i].weight = weight;
+    node[b].degree++;
+    node[b].strength += weight;
 }
+

@@ -1,5 +1,10 @@
 #ifndef PROCES_DATA_H
 #define PROCES_DATA_H
-double calc_of_probability_of_getting_infectious(struct person *persons, int number_of_people,
-                                                 double transmission);
+#include "personsArray.h"
+
+void calc_of_prediction(double lambda, struct node *node, int number_of_people,
+                          double transmission, double infected_pro[]);
+void calc_for_states(int number_of_people, struct node *node, int *susceptible_count, int *exposed_count,
+                    int *infection_count, int *recovered_count, int timet);
+int maxima_of_infected_individuals();
 #endif

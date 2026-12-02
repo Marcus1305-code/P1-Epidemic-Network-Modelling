@@ -10,16 +10,25 @@ enum seir {
     recovered
 };
 
-struct person {
-    char name[max_length];
+struct node {
+    int node_id;
     enum seir state;
-    char name2[max_length];
-    enum seir state2;
+    struct connection *connection;
     int degree;
-    int hazard;
-    int exposed_day;
+    int strength;
+    int current_day;
+};
+struct edge {
+    int node1;
+    int node2;
+    int weight;
+};
+struct connection {
+    int node_id;
+    int weight;
 };
 
-struct person *scan_file(FILE *f);
+struct node *scv_scan(int *n_node, int *n_edges);
+
 
 #endif
