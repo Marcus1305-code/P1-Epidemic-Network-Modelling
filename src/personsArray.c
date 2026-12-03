@@ -16,6 +16,7 @@ struct node {
     struct connection *connection;
     int degree;
     int strength;
+    int current_day;
 };
 
 struct edge {
@@ -44,6 +45,7 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
         node[i].degree = 0;
         node[i].strength = 0;
         node[i].state = susceptible;
+        node[i].current_day = 0;
         node[i].connection = malloc(sizeof(struct connection) * 10);
         if (node[i].connection == NULL) {
             for (int j = 0; j < i; j++) {
@@ -108,6 +110,7 @@ void add_connection(struct node *node, int node1, int node2, int weight) {
     int b = node2 - 1;
 
     int i = node[a].degree;
+
 
     node[a].connection[i].node_id = node2;
     node[a].connection[i].weight = weight;

@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
+
 #include "fileReader.h"
 #include "graphvizOutputFile.h"
 #include "inputParameter.h"
@@ -8,6 +10,7 @@
 #include "procesData.h"
 
 int main() {
+    srand((unsigned int)time(NULL));
     double transmission_rate, recovery_rate, incubation_rate;
     double lambda = 0;
     read_file(&transmission_rate, &recovery_rate, &incubation_rate);
@@ -26,7 +29,6 @@ int main() {
 
     double infected_pro[n_node];
     calc_of_prediction(lambda, node, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate);
-
 
 
 

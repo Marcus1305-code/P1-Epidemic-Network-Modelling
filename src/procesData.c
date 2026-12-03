@@ -13,13 +13,17 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
                           double transmission_rate, double infected_pro[], int incubation_rate, int recovery_rate) {
 
     FILE *fpw = fopen("chatgpt_data.txt", "w");
-    srand((unsigned int)time(NULL));
+    if (fpw == NULL) {
+        exit(1);
+    }
     int susceptible_count[14] = {0};
     int exposed_count[14] = {0};
     int infection_count[14] = {0};
     int recovered_count[14] = {0};
+
     for (int t = 0; t < 14; t++) {
         calc_of_probability_of_getting_infectious(node, number_of_people, transmission_rate, infected_pro);
+
         for (int i = 0; i < number_of_people; i++) {
             int chance = (int)(infected_pro[i] * 100);
             int transmission_prob = rand() % 100 + 1;
@@ -27,6 +31,7 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
                 if (transmission_prob <= chance) {
                     node[i].state = exposed;
                     node[i].current_day = t;
+
                 }
             }
         }
@@ -58,20 +63,29 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
             fclose(fa);
         }
     }
+
     fclose(fpw);
 }
+
 
 void calc_of_probability_of_getting_infectious(struct node *node, int number_of_people,
                                                double transmission_rate, double infected_pro[]) {
     double lambda = 0.0;
     for (int i = 0; i < number_of_people; i++) {
         lambda = 0.0;
+
+
         for (int j = 0; j < node[i].degree; j++) {
+
+
             int test_state = node[node[i].connection[j].node_id - 1].state;
             if (test_state == infected) {
+
                 lambda += node[i].connection[j].weight;
             }
+
         }
+
         infected_pro[i] = lambda * transmission_rate;
     }
 }

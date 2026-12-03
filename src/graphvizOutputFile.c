@@ -21,7 +21,7 @@ void test_input(FILE *f, struct node *node, int n_nodes, int time) {
         }
         for (int j = 0; j < node[i].degree; j++) {
             if (node[i].node_id < node[i].connection[j].node_id) {
-                fprintf(f, "%d -- %d[label = weight: %d]\n", node[i].node_id, node[i].connection[j].node_id,
+                fprintf(f, "p%d -- p%d[label = weight: %d]\n", node[i].node_id, node[i].connection[j].node_id,
                 node[i].connection[j].weight);
             }
         }
