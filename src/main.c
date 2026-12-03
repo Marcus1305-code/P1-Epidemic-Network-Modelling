@@ -13,11 +13,14 @@ int main() {
     read_file(&transmission_rate, &recovery_rate, &incubation_rate);
     int n_node, n_edges;
     // her er det csv filer som skal køres igennem
+
+
     FILE *f = fopen("network_07_25nodes.csv", "r");
     if (f == NULL) {
         exit(1);
     }
-    fscanf(f, "[nodes]\n");
+
+    fscanf(f, "%*s");
     fscanf(f, "%d, %d\n", &n_node, &n_edges);
     struct node *node = scv_scan(f, n_node, n_edges);
 

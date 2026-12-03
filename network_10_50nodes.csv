@@ -1,5 +1,5 @@
 [nodes]
-50
+50,150
 
 [initial_infected]
 1,5,11,12,13,25

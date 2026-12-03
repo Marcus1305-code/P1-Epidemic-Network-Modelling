@@ -17,11 +17,13 @@ struct node {
     int degree;
     int strength;
 };
+
 struct edge {
     int node1;
     int node2;
     int weight;
 };
+
 struct connection {
     int node_id;
     int weight;
@@ -30,11 +32,13 @@ struct connection {
 void add_connection(struct node *node, int node1, int node2, int weight);
 
 struct node *scv_scan(FILE *f, int n_node, int n_edges) {
+
     struct node *node = malloc(sizeof(struct node) * n_node);
     if (node == NULL) {
         fclose(f);
         exit(1);
     }
+
     for (int i = 0; i < n_node; i++) {
         node[i].node_id = i + 1;
         node[i].degree = 0;
@@ -49,16 +53,17 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
             fclose(f);
             exit(1);
         }
+
     }
 
-    fscanf(f, "[initial_infected]");
+
+    fscanf(f, "%*s");
     int id;
     char line[1024];
     fgets(line, sizeof(line), f);
     fgets(line, sizeof(line), f);
 
     char *token = strtok(line, ",");
-
     while (token != NULL) {
         if (sscanf(token, "%d", &id) == 1) {
             if (id >= 1 && id <= n_node) {
@@ -67,12 +72,13 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
         }
         token = strtok(NULL, ",");
     }
-    fscanf(f, "[edges]");
+    //----------------------------------------------------------------------------------------------//
 
+    fscanf(f, "%*s");
 
     int node1, node2, weight;
-    struct edge *edge = malloc(sizeof(struct edge) * n_edges);
-    if (edge == NULL) {
+    struct edge *edge; //= malloc(sizeof(struct edge) * n_edges);
+   /* if (edge == NULL) {
         for (int i = 0; i < n_node; i++) {
             free(node[i].connection);
         }
@@ -80,18 +86,20 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
         fclose(f);
         exit(1);
     }
+*/
+
     // overvej at fjerne det
     for (int i = 0; i < n_edges; i++) {
         fscanf(f, "%d,%d,%d", &node1, &node2, &weight);
-
-        edge[i].node1 = node1;
-        edge[i].node2 = node2;
-        edge[i].weight = weight;
+       // edge[i].node1 = node1;
+        //edge[i].node2 = node2;
+        //edge[i].weight = weight;
 
         add_connection(node, node1, node2, weight);
+
     }
     fclose(f);
-    free(edge);
+    //free(edge);
     return node;
 }
 
