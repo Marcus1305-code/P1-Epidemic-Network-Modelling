@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-
 #include "fileReader.h"
 #include "graphvizOutputFile.h"
 #include "inputParameter.h"
@@ -30,7 +29,9 @@ int main() {
     double infected_pro[n_node];
     calc_of_prediction(lambda, node, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate);
 
-
+    int max = maxima_of_infected_individuals();
+    //overvej også at få hvilken dag som der er flest infected med så den siger d.x infected.x
+    printf("%d", max);
     /*preventive measures skal komme ind her ved ikke hvordan vi vil have det
      *tænker også på at lave en ordenlig structur på tingede med fil opsætning
     */
