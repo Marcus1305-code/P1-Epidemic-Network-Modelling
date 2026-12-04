@@ -21,7 +21,7 @@ int main() {
     if (f == NULL) {
         exit(1);
     }
-
+    
     fscanf(f, "%*s");
     fscanf(f, "%d, %d\n", &n_node, &n_edges);
     struct node *node = scv_scan(f, n_node, n_edges);

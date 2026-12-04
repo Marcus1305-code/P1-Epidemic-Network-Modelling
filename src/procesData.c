@@ -11,7 +11,6 @@ void calc_for_states(int number_of_people, struct node *node, int *susceptible_c
                     int *infection_count, int *recovered_count, int timet);
 void calc_of_prediction(double lambda, struct node *node, int number_of_people,
                           double transmission_rate, double infected_pro[], int incubation_rate, int recovery_rate) {
-
     FILE *fpw = fopen("chatgpt_data.txt", "w");
     if (fpw == NULL) {
         exit(1);
@@ -32,7 +31,6 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
                 if (transmission_prob <= chance) {
                     node[i].state = exposed;
                     node[i].current_day = t;
-
                 }
             }
         }
