@@ -22,6 +22,7 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
     int recovered_count[14] = {0};
 
     for (int t = 0; t < 14; t++) {
+        //kør test_input() en gang inden start så det er her.
         calc_of_probability_of_getting_infectious(node, number_of_people, transmission_rate, infected_pro);
 
         for (int i = 0; i < number_of_people; i++) {
