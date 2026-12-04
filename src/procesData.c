@@ -73,19 +73,13 @@ void calc_of_probability_of_getting_infectious(struct node *node, int number_of_
     double lambda = 0.0;
     for (int i = 0; i < number_of_people; i++) {
         lambda = 0.0;
-
-
         for (int j = 0; j < node[i].degree; j++) {
-
-
             int test_state = node[node[i].connection[j].node_id - 1].state;
             if (test_state == infected) {
-
                 lambda += node[i].connection[j].weight;
             }
-
+            // undersøg hvor denne function skal være: infected_pro[i] = lambda * transmission_rate;
         }
-
         infected_pro[i] = lambda * transmission_rate;
     }
 }

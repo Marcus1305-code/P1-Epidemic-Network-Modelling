@@ -17,7 +17,7 @@ int main() {
     // her er det csv filer som skal køres igennem
 
 
-    FILE *f = fopen("network_07_25nodes.csv", "r");
+    FILE *f = fopen("network_10_50nodes.csv", "r");
     if (f == NULL) {
         exit(1);
     }
@@ -35,6 +35,7 @@ int main() {
     /*preventive measures skal komme ind her ved ikke hvordan vi vil have det
      *tænker også på at lave en ordenlig structur på tingede med fil opsætning
     */
+    //undersøg png til gif
     for (int i = 0; i < n_node; i++) {
         free(node[i].connection);
     }

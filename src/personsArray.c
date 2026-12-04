@@ -74,7 +74,6 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
         }
         token = strtok(NULL, ",");
     }
-    //----------------------------------------------------------------------------------------------//
 
     fscanf(f, "%*s");
 
