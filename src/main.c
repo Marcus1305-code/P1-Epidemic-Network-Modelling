@@ -36,6 +36,7 @@ int main() {
      *tænker også på at lave en ordenlig structur på tingede med fil opsætning
     */
     //undersøg png til gif
+    //undersøg graphing in C til display af seir /chatgpt_data
     for (int i = 0; i < n_node; i++) {
         free(node[i].connection);
     }
