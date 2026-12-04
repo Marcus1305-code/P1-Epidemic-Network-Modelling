@@ -50,7 +50,8 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
-
+day_*.dot
+chatgpt_data.txt
 .idea
 cmake-build*
 build/
