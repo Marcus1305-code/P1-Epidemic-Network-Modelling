@@ -19,8 +19,10 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
     int exposed_count[14] = {0};
     int infection_count[14] = {0};
     int recovered_count[14] = {0};
-
-    for (int t = 0; t < 14; t++) {
+    calc_for_states(number_of_people, node, susceptible_count, exposed_count, infection_count,
+                recovered_count, 0);
+    fprintf(fpw, " %d %d %d %d %d\n", 0, susceptible_count[0], exposed_count[0], infection_count[0], recovered_count[0]);
+    for (int t = 1; t <= 14; t++) {
         //kør test_input() en gang inden start så det er her.
         calc_of_probability_of_getting_infectious(node, number_of_people, transmission_rate, infected_pro);
 
@@ -53,7 +55,7 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
         }
         calc_for_states(number_of_people, node, susceptible_count, exposed_count, infection_count,
             recovered_count, t);
-        fprintf(fpw, "%d %d %d %d\n", susceptible_count[t], exposed_count[t], infection_count[t], recovered_count[t]);
+        fprintf(fpw, " %d %d %d %d %d\n", t, susceptible_count[t], exposed_count[t], infection_count[t], recovered_count[t]);
         char filename[30];
         sprintf(filename, "day_%d.dot", t);
         FILE *fa = fopen(filename, "w");
@@ -85,12 +87,13 @@ void calc_of_probability_of_getting_infectious(struct node *node, int number_of_
 
 void calc_for_states(int number_of_people, struct node *node, int *susceptible_count, int *exposed_count,
                     int *infection_count, int *recovered_count, int timet) {
-    susceptible_count[timet] = 0;
-    exposed_count[timet] = 0;
-    infection_count[timet] = 0;
-    recovered_count[timet] = 0;
-    //tæller alle spefice dage
     int t = timet;
+    susceptible_count[t] = 0;
+    exposed_count[t] = 0;
+    infection_count[t] = 0;
+    recovered_count[t] = 0;
+    //tæller alle spefice dage
+
     for (int i = 0; i < number_of_people; i++) {
         switch (node[i].state) {
             case susceptible:
@@ -116,8 +119,8 @@ int maxima_of_infected_individuals() {
     int inf[14] = {0};
     int rec[14] = {0};
     int temp = 0;
-    for (int i = 0; i < 14; i++) {
-        fscanf(f, "%d %d %d %d", &sus[i], &exp[i], &inf[i], &rec[i]);
+    for (int i = 1; i <= 14; i++) {
+        fscanf(f, "%d %d %d %d %d", &i, &sus[i], &exp[i], &inf[i], &rec[i]);
         if (inf[i] > temp) {
             temp = inf[i];
         }
