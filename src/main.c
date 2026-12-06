@@ -29,10 +29,10 @@ int main() {
     double infected_pro[n_node];
     //skal køre calc_state en gang inden loopet
     calc_of_prediction(lambda, node, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate);
-
-    int max = maxima_of_infected_individuals();
+    int day_count;
+    int max = maxima_of_infected_individuals(&day_count);
     //overvej også at få hvilken dag som der er flest infected med så den siger d.x infected.x
-    printf("%d", max);
+    printf("maxima of infected individuals: %d in %d days\n", max, day_count);
 
     //skal nok gøres sådan det kan køres på alles pc'er
     int result = system("\"C:\\Program Files\\gnuplot\\bin\\gnuplot.exe\" plot_seir.gp");

@@ -120,7 +120,7 @@ void calc_for_states(int number_of_people, struct node *node, int *susceptible_c
     }
 }
 
-int maxima_of_infected_individuals() {
+int maxima_of_infected_individuals(int *day_count) {
     FILE *f = fopen("chatgpt_data.txt", "r");
     int sus[15] = {0};
     int exp[15] = {0};
@@ -128,10 +128,12 @@ int maxima_of_infected_individuals() {
     int rec[15] = {0};
     int temp = 0;
     int day;
+
     for (int i = 0; i < 15; i++) {
         fscanf(f, "%d %d %d %d %d", &day, &sus[i], &exp[i], &inf[i], &rec[i]);
         if (inf[i] > temp) {
             temp = inf[i];
+            *day_count = day;
         }
     }
     fclose(f);

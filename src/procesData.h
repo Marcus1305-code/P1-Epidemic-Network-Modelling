@@ -9,5 +9,5 @@ void calc_for_states(int number_of_people, struct node *node, int *susceptible_c
                     int *infection_count, int *recovered_count, int timet);
 void calc_of_prediction(double lambda, struct node *node, int number_of_people,
                           double transmission_rate, double infected_pro[], int incubation_rate, int recovery_rate);
-int maxima_of_infected_individuals();
+int maxima_of_infected_individuals(int *day_count);
 #endif
