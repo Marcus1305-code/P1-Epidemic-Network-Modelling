@@ -15,14 +15,21 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
     if (fpw == NULL) {
         exit(1);
     }
-    int susceptible_count[14] = {0};
-    int exposed_count[14] = {0};
-    int infection_count[14] = {0};
-    int recovered_count[14] = {0};
+    int susceptible_count[15] = {0};
+    int exposed_count[15] = {0};
+    int infection_count[15] = {0};
+    int recovered_count[15] = {0};
     calc_for_states(number_of_people, node, susceptible_count, exposed_count, infection_count,
                 recovered_count, 0);
     fprintf(fpw, " %d %d %d %d %d\n", 0, susceptible_count[0], exposed_count[0], infection_count[0], recovered_count[0]);
-    for (int t = 1; t <= 14; t++) {
+    FILE *fao = fopen("day_0.dot", "w");
+
+    if (fao != NULL) {
+        test_input(fao, node, number_of_people, 0);
+        fclose(fao);
+    }
+
+    for (int t = 1; t < 15; t++) {
         //kør test_input() en gang inden start så det er her.
         calc_of_probability_of_getting_infectious(node, number_of_people, transmission_rate, infected_pro);
 
@@ -53,6 +60,7 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
                 }
             }
         }
+
         calc_for_states(number_of_people, node, susceptible_count, exposed_count, infection_count,
             recovered_count, t);
         fprintf(fpw, " %d %d %d %d %d\n", t, susceptible_count[t], exposed_count[t], infection_count[t], recovered_count[t]);
@@ -114,13 +122,14 @@ void calc_for_states(int number_of_people, struct node *node, int *susceptible_c
 
 int maxima_of_infected_individuals() {
     FILE *f = fopen("chatgpt_data.txt", "r");
-    int sus[14] = {0};
-    int exp[14] = {0};
-    int inf[14] = {0};
-    int rec[14] = {0};
+    int sus[15] = {0};
+    int exp[15] = {0};
+    int inf[15] = {0};
+    int rec[15] = {0};
     int temp = 0;
-    for (int i = 1; i <= 14; i++) {
-        fscanf(f, "%d %d %d %d %d", &i, &sus[i], &exp[i], &inf[i], &rec[i]);
+    int day;
+    for (int i = 0; i < 15; i++) {
+        fscanf(f, "%d %d %d %d %d", &day, &sus[i], &exp[i], &inf[i], &rec[i]);
         if (inf[i] > temp) {
             temp = inf[i];
         }

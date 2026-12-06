@@ -21,7 +21,7 @@ int main() {
     if (f == NULL) {
         exit(1);
     }
-    
+
     fscanf(f, "%*s");
     fscanf(f, "%d, %d\n", &n_node, &n_edges);
     struct node *node = scv_scan(f, n_node, n_edges);
@@ -33,6 +33,13 @@ int main() {
     int max = maxima_of_infected_individuals();
     //overvej også at få hvilken dag som der er flest infected med så den siger d.x infected.x
     printf("%d", max);
+
+    //seir model sæt og bedre ind i hvordan det her fungerer
+    int result = system("\"C:\\Program Files\\gnuplot\\bin\\gnuplot.exe\" plot_seir.gp");
+    if (result == 0) {
+        system("start seir-model.png");
+    }
+
     /*preventive measures skal komme ind her ved ikke hvordan vi vil have det
      *tænker også på at lave en ordenlig structur på tingede med fil opsætning
     */
