@@ -52,6 +52,21 @@ Mkfile.old
 dkms.conf
 
 chatgpt_data.txt
+day_0.dot
+day_1.dot
+day_2.dot
+day_3.dot
+day_4.dot
+day_5.dot
+day_6.dot
+day_7.dot
+day_8.dot
+day_9.dot
+day_10.dot
+day_11.dot
+day_12.dot
+day_13.dot
+day_14.dot
 .idea
 cmake-build*
 build/
