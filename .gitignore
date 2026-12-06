@@ -70,3 +70,12 @@ day_14.dot
 .idea
 cmake-build*
 build/
+day_3.dot
+day_4.dot
+day_1.dot
+day_10.dot
+day_11.dot
+day_12.dot
+*.dot
+chatgpt_data.txt
+seir-model.png

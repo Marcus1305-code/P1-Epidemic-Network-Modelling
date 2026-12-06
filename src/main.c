@@ -34,7 +34,7 @@ int main() {
     //overvej også at få hvilken dag som der er flest infected med så den siger d.x infected.x
     printf("%d", max);
 
-    //seir model sæt og bedre ind i hvordan det her fungerer
+    //skal nok gøres sådan det kan køres på alles pc'er
     int result = system("\"C:\\Program Files\\gnuplot\\bin\\gnuplot.exe\" plot_seir.gp");
     if (result == 0) {
         system("start seir-model.png");
