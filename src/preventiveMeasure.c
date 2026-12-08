@@ -1,24 +1,78 @@
 #include <stdio.h>
+#include <stdlib.h>
+
 #include "procesData.h"
-void read_if_preventive_measures_are_used(int facemasks, int social_distancing) {
-    printf("is facemasks used?\n");
-    scanf("%d", &facemasks);
-    printf("is social distancing used?\n");
-    scanf("%d", &social_distancing);
+
+enum preventive_measure {none, facemasks, social_distancing, both};
+void calc_transmission_with_facemasks(double *facemask, double *transmission_rate);
+void calc_weight_with_social_distancing(struct node *node, int n_node, double *distance);
+void combined_effect(struct node *node, int n_node, double *transmission_rate, double *facemask, double *distance);
+
+void read_if_preventive_measures_are_used(double *facemask, double *distance,
+                                          struct node *node, int n_node, double *transmission_rate) {
+    printf("want preventive measure?\n");
+    printf("0 for none\n");
+    printf("1 for facemask\n");
+    printf("2 for social distancing\n");
+    printf("3 for both facemask and social distancing\n");
+    enum preventive_measure preventive_measure;
+    scanf(" %d", &preventive_measure);
+    switch (preventive_measure) {
+        case 0:
+            break;
+        case 1:
+            printf("The effect of the mask can be round 50%% to 98%%\n");
+            scanf(" %lf", facemask);
+            calc_transmission_with_facemasks(facemask, transmission_rate);
+            break;
+        case 2:
+            printf("distance can be 1m, 1.5m or 2m where the result is reducered by 1/3\n");
+            scanf(" %lf", distance);
+            if (*distance == 1) {
+                *distance = 1;
+            } else if (*distance == 1.5) {
+                *distance = 2;
+            } else if (*distance == 2) {
+                *distance = 3;
+            } else {
+                printf("value is not defined for this program\n");
+                exit(1);
+            }
+            calc_weight_with_social_distancing(node, n_node, distance);
+            break;
+        case 3:
+            printf("The effect of the mask can be round 50%% to 98%%\n");
+            scanf(" %lf", facemask);
+            printf("distance can be 1m, 1.5m or 2m where the result is reducered by 1/3\n");
+            scanf(" %lf", distance);
+            if (*distance == 1) {
+                *distance = 1;
+            } else if (*distance == 1.5) {
+                *distance = 2;
+            } else if (*distance == 2) {
+                *distance = 3;
+            } else {
+                printf("value is not defined for this program\n");
+                exit(1);
+            }
+            combined_effect(node, n_node, transmission_rate, facemask, distance);
+            break;
+        default:
+            break;
+    }
 }
-void calc_transmission_with_facemasks(int facemasks, int transmission_rate) {
+void calc_transmission_with_facemasks(double *facemask, double *transmission_rate) {
     //her skal der bare vides hvordan vi indlæser facemasks
-    transmission_rate /= facemasks;
+    *transmission_rate *= *facemask;
 }
-void calc_weight_with_social_distancing(struct node *node, int n_node, int social_distancing) {
-    //igen her skal der vides hvordan der skal indlæses soical distanceing om hvilken værdi som det indlæses
+void calc_weight_with_social_distancing(struct node *node, int n_node, double *distance) {
     for (int i = 0; i < n_node; i++) {
         for (int j = 0; j < node[i].degree; j++) {
-            node[i].connection[j].weight /= social_distancing;
+            node[i].connection[j].weight /= *distance;
         }
     }
 }
-void combined_effect() {
-    
-
+void combined_effect(struct node *node, int n_node, double *transmission_rate, double *facemask, double *distance) {
+    calc_transmission_with_facemasks(facemask, transmission_rate);
+    calc_weight_with_social_distancing(node, n_node, distance);
 }

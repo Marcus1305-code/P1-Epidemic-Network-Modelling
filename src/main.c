@@ -10,9 +10,12 @@
 
 int main() {
     srand((unsigned int)time(NULL));
-    double transmission_rate, recovery_rate, incubation_rate;
+    double transmission_rate, recovery_rate, incubation_rate, facemask, distance;
     double lambda = 0;
     read_file(&transmission_rate, &recovery_rate, &incubation_rate);
+    int duration = 0;
+    printf("duration of the prediction\n");
+    scanf(" %d", &duration);
     int n_node, n_edges;
     // her er det csv filer som skal køres igennem
 
@@ -26,8 +29,11 @@ int main() {
     fscanf(f, "%d, %d\n", &n_node, &n_edges);
     struct node *node = scv_scan(f, n_node, n_edges);
 
+    read_if_preventive_measures_are_used(&facemask, &distance, node, n_node, &transmission_rate);
+
     double infected_pro[n_node];
     //skal køre calc_state en gang inden loopet
+    //skal også send duration med ind 
     calc_of_prediction(lambda, node, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate);
     int day_count;
     int max = maxima_of_infected_individuals(&day_count);
