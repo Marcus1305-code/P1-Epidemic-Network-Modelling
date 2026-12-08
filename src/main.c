@@ -33,7 +33,7 @@ int main() {
 
     double infected_pro[n_node];
     //skal køre calc_state en gang inden loopet
-    //skal også send duration med ind 
+    //skal også send duration med ind vino`?
     calc_of_prediction(lambda, node, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate);
     int day_count;
     int max = maxima_of_infected_individuals(&day_count);
