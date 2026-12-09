@@ -1,0 +1,11 @@
+transmission probability
+0.1
+
+recovery rate
+3
+
+incubation rate
+3
+
+duration of the prediction
+15

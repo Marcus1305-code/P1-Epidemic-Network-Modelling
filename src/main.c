@@ -12,20 +12,23 @@ int main() {
     srand((unsigned int)time(NULL));
     double transmission_rate, recovery_rate, incubation_rate, facemask, distance;
     double lambda = 0;
-    read_file(&transmission_rate, &recovery_rate, &incubation_rate);
-    int duration = 0;
-    printf("duration of the prediction\n");
-    scanf(" %d", &duration);
-    int n_node, n_edges;
-    // her er det csv filer som skal køres igennem
+    int duration = 0, n_node, n_edges;
+    //read_file(&transmission_rate, &recovery_rate, &incubation_rate);
+    FILE *fa = fopen("program_config_file1.txt", "r");
+    if (fa == NULL) {
+        exit(1);
+    }
+    scan_program_config(fa, &transmission_rate, &recovery_rate, &incubation_rate, &duration);
 
+    //printf("duration of the prediction\n");
+    //scanf(" %d", &duration);
 
     FILE *f = fopen("network_10_50nodes.csv", "r");
     if (f == NULL) {
         exit(1);
     }
-
-    fscanf(f, "%*s");
+    char buffer[50];
+    fgets(buffer, sizeof(buffer), f);
     fscanf(f, "%d, %d\n", &n_node, &n_edges);
     struct node *node = scv_scan(f, n_node, n_edges);
 
@@ -34,9 +37,9 @@ int main() {
     double infected_pro[n_node];
     //skal køre calc_state en gang inden loopet
     //skal også send duration med ind vino`?
-    calc_of_prediction(lambda, node, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate);
+    calc_of_prediction(lambda, node, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate, duration);
     int day_count;
-    int max = maxima_of_infected_individuals(&day_count);
+    int max = maxima_of_infected_individuals(&day_count, duration);
     //overvej også at få hvilken dag som der er flest infected med så den siger d.x infected.x
     printf("maxima of infected individuals: %d in %d days\n", max, day_count);
 
