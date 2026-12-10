@@ -83,10 +83,12 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
             printf("select range of random numbers\n");
             int range;
             scanf(" %d", &range);
-            for (int i = 0; i < range; i++) {
+            int i = 0;
+            while (i < range) {
                 infection_chance_id = rand() % n_node + 1;
-                if (infection_chance_id == oldvalue) {
-                    node[i].state = infected;
+                if (node[infection_chance_id - 1].state != infected) {
+                    node[infection_chance_id - 1].state = infected;
+                    i++;
                 }
             }
         } else {
