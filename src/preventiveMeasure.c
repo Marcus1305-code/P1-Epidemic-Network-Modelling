@@ -19,6 +19,7 @@ void read_if_preventive_measures_are_used(double *facemask, double *distance,
     scanf(" %d", &preventive_measure);
     switch (preventive_measure) {
         case 0:
+
             break;
         case 1:
             printf("The effect of the mask can be round 50%% to 98%%\n");
@@ -63,9 +64,11 @@ void read_if_preventive_measures_are_used(double *facemask, double *distance,
 }
 void calc_transmission_with_facemasks(double *facemask, double *transmission_rate) {
     //her skal der bare vides hvordan vi indlæser facemasks
+    *facemask = 1 - *facemask;
     *transmission_rate *= *facemask;
 }
 void calc_weight_with_social_distancing(struct node *node, int n_node, double *distance) {
+    //skal lige kigges på igen
     for (int i = 0; i < n_node; i++) {
         for (int j = 0; j < node[i].degree; j++) {
             node[i].connection[j].weight /= *distance;

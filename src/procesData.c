@@ -28,7 +28,7 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
         test_input(fao, node, number_of_people, 0);
         fclose(fao);
     }
-    
+
     for (int t = 1; t < duration; t++) {
         //kør test_input() en gang inden start så det er her.
         calc_of_probability_of_getting_infectious(node, number_of_people, transmission_rate, infected_pro);
@@ -128,7 +128,6 @@ int maxima_of_infected_individuals(int *day_count, int duration) {
     int rec[duration];
     int temp = 0;
     int day;
-
     for (int i = 0; i < duration; i++) {
         fscanf(f, "%d %d %d %d %d", &day, &sus[i], &exp[i], &inf[i], &rec[i]);
         if (inf[i] > temp) {
