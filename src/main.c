@@ -46,16 +46,21 @@ int main() {
     if (result == 0) {
         system("start seir-model.png");
     }
+    char command[256];
+    char input_file[50];
+    char output_file[50];
+    for (int i = 0; i < duration; i++) {
+        snprintf(input_file, sizeof(input_file), "day_%d.dot", i);
+        snprintf(output_file, sizeof(output_file), "day_%02d.png", i);
 
+        snprintf(command, sizeof(command),
+         "\"C:\\Program Files\\Graphviz\\bin\\dot.exe\" -Tpng %s -o %s",
+         input_file, output_file);
+        system(command);
+    }
 
-
-    /*preventive measures skal komme ind her ved ikke hvordan vi vil have det
-     *tænker også på at lave en ordenlig structur på tingede med fil opsætning
-    */
-    //undersøg png til gif
-    //undersøg graphing in C til display af seir /chatgpt_data
-
-
+    system("\"C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI\\magick.exe\"  -delay 200 -loop 0 day_*.png epidemic.gif");
+    system("start epidemic.gif");
 
     printf("preventive measure? [yes/no]\n");
     char prev[50];
@@ -88,11 +93,27 @@ int main() {
 
         printf("maxima of infected individuals: %d in %d days\n", max1, day_count1);
 
-        //skal nok gøres sådan det kan køres på alles pc'er
+        //vi skal lige undersøge lidt mere omkring hvorfor der er godt
         int result1 = system("\"C:\\Program Files\\gnuplot\\bin\\gnuplot.exe\" plot_seir.gp");
         if (result1 == 0) {
             system("start seir-model.png");
         }
+        char command1[256];
+        char input_file1[50];
+        char output_file1[50];
+        for (int i = 0; i < duration; i++) {
+            snprintf(input_file1, sizeof(input_file1), "day_%d.dot", i);
+            snprintf(output_file1, sizeof(output_file1), "day_%02d.png", i);
+
+            snprintf(command1, sizeof(command1),
+             "\"C:\\Program Files\\Graphviz\\bin\\dot.exe\" -Tpng %s -o %s",
+             input_file1, output_file1);
+            system(command1);
+        }
+
+        system("\"C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI\\magick.exe\"  -delay 200 -loop 0 day_*.png epidemic.gif");
+        system("start epidemic.gif");
+
         for (int i = 0; i < n_node; i++) {
             free(node1[i].connection);
         }
