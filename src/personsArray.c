@@ -65,12 +65,10 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
 
     char *token = strtok(line, ",");
 
-
-
     int specific_id;
     int infection_chance_id;
 
-    if (token == NULL) {
+    if (strcmp(line, "\n") == 0) {
         printf("type if you want infected specific id or random with 1 for specific value and 0 for random\n");
         scanf(" %d", &specific_id);
         if (specific_id == 0) {
@@ -121,16 +119,7 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
     fgets(buffer, sizeof(buffer), f);
 
     int node1, node2, weight;
-    struct edge *edge; //= malloc(sizeof(struct edge) * n_edges);
-   /* if (edge == NULL) {
-        for (int i = 0; i < n_node; i++) {
-            free(node[i].connection);
-        }
-        free(node);
-        fclose(f);
-        exit(1);
-    }
-*/
+    struct edge *edge;
 
     // overvej at fjerne det
     for (int i = 0; i < n_edges; i++) {

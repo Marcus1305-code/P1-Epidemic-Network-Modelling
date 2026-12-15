@@ -13,9 +13,11 @@ int main() {
     srand((unsigned int)time(NULL));
     double transmission_rate, recovery_rate, incubation_rate, facemask, distance;
     double lambda = 0;
+
     int duration = 0, n_node, n_edges;
     //read_file(&transmission_rate, &recovery_rate, &incubation_rate);
-    FILE *fa = fopen("program_config_file1.txt", "r");
+
+    FILE *fa = fopen("inputFiles/program_config_file1.txt", "r");
     if (fa == NULL) {
         exit(1);
     }
@@ -24,7 +26,7 @@ int main() {
     //printf("duration of the prediction\n");
     //scanf(" %d", &duration);
 
-    FILE *f = fopen("network_10_50nodes.csv", "r");
+    FILE *f = fopen("inputFiles/network_10_50nodes.csv", "r");
     if (f == NULL) {
         exit(1);
     }
@@ -42,16 +44,16 @@ int main() {
     printf("maxima of infected individuals: %d in %d days\n", max, day_count);
 
     //skal nok gøres sådan det kan køres på alles pc'er
-    int result = system("\"C:\\Program Files\\gnuplot\\bin\\gnuplot.exe\" plot_seir.gp");
+    int result = system("\"C:\\Program Files\\gnuplot\\bin\\gnuplot.exe\" outputFiles/plot_seir.gp");
     if (result == 0) {
-        system("start seir-model.png");
+        system("start outputFiles/seir-model.png");
     }
     char command[256];
     char input_file[50];
     char output_file[50];
     for (int i = 0; i < duration; i++) {
-        snprintf(input_file, sizeof(input_file), "day_%d.dot", i);
-        snprintf(output_file, sizeof(output_file), "day_%02d.png", i);
+        snprintf(input_file, sizeof(input_file), "outputFiles/day_%d.dot", i);
+        snprintf(output_file, sizeof(output_file), "outputFiles/day_%02d.png", i);
 
         snprintf(command, sizeof(command),
          "\"C:\\Program Files\\Graphviz\\bin\\dot.exe\" -Tpng %s -o %s",
@@ -59,15 +61,15 @@ int main() {
         system(command);
     }
 
-    system("\"C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI\\magick.exe\"  -delay 200 -loop 0 day_*.png epidemic.gif");
-    system("start epidemic.gif");
+    system("\"C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI\\magick.exe\" -delay 200 -loop 0 outputFiles/day_*.png outputFiles/epidemic.gif");
+    system("start outputFiles/epidemic.gif");
 
     printf("preventive measure? [yes/no]\n");
     char prev[50];
     scanf(" %s", prev);
 
     if (strcmp(prev, "yes") == 0) {
-        FILE *fa1 = fopen("program_config_file1.txt", "r");
+        FILE *fa1 = fopen("inputFiles/program_config_file1.txt", "r");
         if (fa1 == NULL) {
             exit(1);
         }
@@ -76,7 +78,7 @@ int main() {
         //printf("duration of the prediction\n");
         //scanf(" %d", &duration);
 
-        FILE *f1 = fopen("network_10_50nodes.csv", "r");
+        FILE *f1 = fopen("inputFiles/network_10_50nodes.csv", "r");
         if (f1 == NULL) {
             exit(1);
         }
@@ -94,16 +96,16 @@ int main() {
         printf("maxima of infected individuals: %d in %d days\n", max1, day_count1);
 
         //vi skal lige undersøge lidt mere omkring hvorfor der er godt
-        int result1 = system("\"C:\\Program Files\\gnuplot\\bin\\gnuplot.exe\" plot_seir.gp");
+        int result1 = system("\"C:\\Program Files\\gnuplot\\bin\\gnuplot.exe\" outputFiles/plot_seir.gp");
         if (result1 == 0) {
-            system("start seir-model.png");
+            system("start outputFiles/seir-model.png");
         }
         char command1[256];
         char input_file1[50];
         char output_file1[50];
         for (int i = 0; i < duration; i++) {
-            snprintf(input_file1, sizeof(input_file1), "day_%d.dot", i);
-            snprintf(output_file1, sizeof(output_file1), "day_%02d.png", i);
+            snprintf(input_file1, sizeof(input_file1), "outputFiles/day_%d.dot", i);
+            snprintf(output_file1, sizeof(output_file1), "outputFiles/day_%02d.png", i);
 
             snprintf(command1, sizeof(command1),
              "\"C:\\Program Files\\Graphviz\\bin\\dot.exe\" -Tpng %s -o %s",
@@ -111,8 +113,8 @@ int main() {
             system(command1);
         }
 
-        system("\"C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI\\magick.exe\"  -delay 200 -loop 0 day_*.png epidemic.gif");
-        system("start epidemic.gif");
+        system("\"C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI\\magick.exe\" -delay 200 -loop 0 outputFiles/day_*.png outputFiles/epidemic.gif");
+        system("start outputFiles/epidemic.gif");
 
         for (int i = 0; i < n_node; i++) {
             free(node1[i].connection);
