@@ -51,7 +51,7 @@ Module.symvers
 Mkfile.old
 dkms.conf
 
-outputFiles/chatgpt_data.txt
+
 outputFiles/day_0.dot
 outputFiles/day_1.dot
 outputFiles/day_2.dot
