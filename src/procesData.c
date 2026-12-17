@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 #include <time.h>
 #include "graphvizOutputFile.h"
 #include "personsArray.h"
@@ -79,6 +80,7 @@ void calc_of_prediction(double lambda, struct node *node, int number_of_people,
 void calc_of_probability_of_getting_infectious(struct node *node, int number_of_people,
                                                double transmission_rate, double infected_pro[]) {
     double lambda = 0.0;
+    double delta_t = 1.0;
     for (int i = 0; i < number_of_people; i++) {
         lambda = 0.0;
         for (int j = 0; j < node[i].degree; j++) {
@@ -88,7 +90,8 @@ void calc_of_probability_of_getting_infectious(struct node *node, int number_of_
             }
             // undersøg hvor denne function skal være: infected_pro[i] = lambda * transmission_rate;
         }
-        infected_pro[i] = lambda * transmission_rate;
+        lambda *= transmission_rate;
+        infected_pro[i] = 1.0 - exp(-lambda * delta_t);
     }
 }
 
