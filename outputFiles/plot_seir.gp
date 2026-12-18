@@ -1,5 +1,5 @@
 set terminal pngcairo size 1200,800
-set output "seir-model.png"
+set output "outputFiles/seir-model.png"
 
 set title "seir-model sim without network"
 set xlabel "days"
