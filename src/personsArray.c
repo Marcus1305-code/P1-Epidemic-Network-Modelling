@@ -2,33 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #define max_length 30
+#include "personsArray.h"
 
-enum seir {
-    susceptible,
-    exposed,
-    infected,
-    recovered
-};
-
-struct node {
-    int node_id;
-    enum seir state;
-    struct connection *connection;
-    int degree;
-    int strength;
-    int current_day;
-};
-
-struct edge {
-    int node1;
-    int node2;
-    int weight;
-};
-
-struct connection {
-    int node_id;
-    int weight;
-};
 
 void add_connection(struct node *node, int node1, int node2, int weight);
 
@@ -124,15 +99,10 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
     // overvej at fjerne det
     for (int i = 0; i < n_edges; i++) {
         fscanf(f, "%d,%d,%d", &node1, &node2, &weight);
-       // edge[i].node1 = node1;
-        //edge[i].node2 = node2;
-        //edge[i].weight = weight;
-
         add_connection(node, node1, node2, weight);
-
     }
     fclose(f);
-    //free(edge);
+
     return node;
 }
 
