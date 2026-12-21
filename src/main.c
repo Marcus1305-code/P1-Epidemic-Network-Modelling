@@ -33,11 +33,11 @@ int main() {
     char buffer[50];
     fgets(buffer, sizeof(buffer), f);
     fscanf(f, "%d, %d\n", &n_node, &n_edges);
-    struct node *node = scv_scan(f, n_node, n_edges);
+    struct node *nodes = scv_scan(f, n_node, n_edges);
 
     double infected_pro[n_node];
-    //read_if_preventive_measures_are_used(&facemask, &distance, node, n_node, &transmission_rate);
-    calc_of_prediction(lambda, node, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate, duration);
+
+    calc_of_prediction(lambda, nodes, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate, duration);
     int day_count;
     int max = maxima_of_infected_individuals(&day_count, duration);
 
@@ -85,11 +85,11 @@ int main() {
         char buffer1[50];
         fgets(buffer1, sizeof(buffer1), f1);
         fscanf(f1, "%d, %d\n", &n_node, &n_edges);
-        struct node *node1 = scv_scan(f1, n_node, n_edges);
+        struct node *nodes1 = scv_scan(f1, n_node, n_edges);
 
         double infected_pro1[n_node];
-        read_if_preventive_measures_are_used(&facemask, &distance, node1, n_node, &transmission_rate);
-        calc_of_prediction(lambda, node1, n_node, transmission_rate, infected_pro1, incubation_rate, recovery_rate, duration);
+        read_if_preventive_measures_are_used(&facemask, &distance, nodes1, n_node, &transmission_rate);
+        calc_of_prediction(lambda, nodes1, n_node, transmission_rate, infected_pro1, incubation_rate, recovery_rate, duration);
         int day_count1;
         int max1 = maxima_of_infected_individuals(&day_count1, duration);
 
@@ -117,16 +117,16 @@ int main() {
         system("start outputFiles/epidemic.gif");
 
         for (int i = 0; i < n_node; i++) {
-            free(node1[i].connection);
+            free(nodes1[i].connection);
         }
-        free(node1);
+        free(nodes1);
         fclose(f1);
         fclose(fa1);
     }
     for (int i = 0; i < n_node; i++) {
-        free(node[i].connection);
+        free(nodes[i].connection);
     }
-    free(node);
+    free(nodes);
     fclose(f);
     fclose(fa);
 

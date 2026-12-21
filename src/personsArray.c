@@ -5,27 +5,27 @@
 #include "personsArray.h"
 
 
-void add_connection(struct node *node, int node1, int node2, int weight);
+void add_connection(struct node *nodes, int node1, int node2, int weight);
 
 struct node *scv_scan(FILE *f, int n_node, int n_edges) {
 
-    struct node *node = malloc(sizeof(struct node) * n_node);
-    if (node == NULL) {
+    struct node *nodes = malloc(sizeof(struct node) * n_node);
+    if (nodes == NULL) {
         exit(1);
     }
 
     for (int i = 0; i < n_node; i++) {
-        node[i].node_id = i + 1;
-        node[i].degree = 0;
-        node[i].strength = 0;
-        node[i].state = susceptible;
-        node[i].current_day = 0;
-        node[i].connection = malloc(sizeof(struct connection) * 10);
-        if (node[i].connection == NULL) {
+        nodes[i].node_id = i + 1;
+        nodes[i].degree = 0;
+        nodes[i].strength = 0;
+        nodes[i].state = susceptible;
+        nodes[i].current_day = 0;
+        nodes[i].connection = malloc(sizeof(struct connection) * 10);
+        if (nodes[i].connection == NULL) {
             for (int j = 0; j < i; j++) {
-                free(node[j].connection);
+                free(nodes[j].connection);
             }
-            free(node);
+            free(nodes);
             fclose(f);
             exit(1);
         }
@@ -57,8 +57,8 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
             int i = 0;
             while (i < range) {
                 infection_chance_id = rand() % n_node + 1;
-                if (node[infection_chance_id - 1].state != infected) {
-                    node[infection_chance_id - 1].state = infected;
+                if (nodes[infection_chance_id - 1].state != infected) {
+                    nodes[infection_chance_id - 1].state = infected;
                     i++;
                 }
             }
@@ -70,7 +70,7 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
                 if (employee_id == 0) {
                     index = 1;
                 } else if (employee_id >= 1 && employee_id <= n_node) {
-                    node[employee_id - 1].state = infected;
+                    nodes[employee_id - 1].state = infected;
                 }
                 printf("for exit set employee id to 0\n");
             } while (index != 1);
@@ -80,7 +80,7 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
     while (token != NULL) {
         if (sscanf(token, "%d", &id) == 1) {
             if (id >= 1 && id <= n_node) {
-                node[id - 1].state = infected;
+                nodes[id - 1].state = infected;
             }
         }
 
@@ -99,29 +99,29 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
     // overvej at fjerne det
     for (int i = 0; i < n_edges; i++) {
         fscanf(f, "%d,%d,%d", &node1, &node2, &weight);
-        add_connection(node, node1, node2, weight);
+        add_connection(nodes, node1, node2, weight);
     }
     fclose(f);
 
-    return node;
+    return nodes;
 }
 
-void add_connection(struct node *node, int node1, int node2, int weight) {
+void add_connection(struct node *nodes, int node1, int node2, int weight) {
     int a = node1 - 1;
     int b = node2 - 1;
 
-    int i = node[a].degree;
+    int i = nodes[a].degree;
 
 
-    node[a].connection[i].node_id = node2;
-    node[a].connection[i].weight = weight;
-    node[a].degree++;
-    node[a].strength += weight;
+    nodes[a].connection[i].node_id = node2;
+    nodes[a].connection[i].weight = weight;
+    nodes[a].degree++;
+    nodes[a].strength += weight;
 
-    i = node[b].degree;
+    i = nodes[b].degree;
 
-    node[b].connection[i].node_id = node1;
-    node[b].connection[i].weight = weight;
-    node[b].degree++;
-    node[b].strength += weight;
+    nodes[b].connection[i].node_id = node1;
+    nodes[b].connection[i].weight = weight;
+    nodes[b].degree++;
+    nodes[b].strength += weight;
 }

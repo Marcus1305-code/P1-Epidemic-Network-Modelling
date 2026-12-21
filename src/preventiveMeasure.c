@@ -5,11 +5,11 @@
 
 enum preventive_measure {none, facemasks, social_distancing, both};
 void calc_transmission_with_facemasks(double *facemask, double *transmission_rate);
-void calc_weight_with_social_distancing(struct node *node, int n_node, double *distance);
-void combined_effect(struct node *node, int n_node, double *transmission_rate, double *facemask, double *distance);
+void calc_weight_with_social_distancing(struct node *nodes, int n_node, double *distance);
+void combined_effect(struct node *nodes, int n_node, double *transmission_rate, double *facemask, double *distance);
 
 void read_if_preventive_measures_are_used(double *facemask, double *distance,
-                                          struct node *node, int n_node, double *transmission_rate) {
+                                          struct node *nodes, int n_node, double *transmission_rate) {
     printf("want preventive measure?\n");
     printf("0 for none\n");
     printf("1 for facemask\n");
@@ -39,7 +39,7 @@ void read_if_preventive_measures_are_used(double *facemask, double *distance,
                 printf("value is not defined for this program\n");
                 exit(1);
             }
-            calc_weight_with_social_distancing(node, n_node, distance);
+            calc_weight_with_social_distancing(nodes, n_node, distance);
             break;
         case 3:
             printf("The effect of the mask can be round 50%% to 98%%\n");
@@ -56,7 +56,7 @@ void read_if_preventive_measures_are_used(double *facemask, double *distance,
                 printf("value is not defined for this program\n");
                 exit(1);
             }
-            combined_effect(node, n_node, transmission_rate, facemask, distance);
+            combined_effect(nodes, n_node, transmission_rate, facemask, distance);
             break;
         default:
             break;
@@ -67,15 +67,15 @@ void calc_transmission_with_facemasks(double *facemask, double *transmission_rat
     *facemask = 1 - *facemask;
     *transmission_rate *= *facemask;
 }
-void calc_weight_with_social_distancing(struct node *node, int n_node, double *distance) {
+void calc_weight_with_social_distancing(struct node *nodes, int n_node, double *distance) {
     //skal lige kigges på igen
     for (int i = 0; i < n_node; i++) {
-        for (int j = 0; j < node[i].degree; j++) {
-            node[i].connection[j].weight /= *distance;
+        for (int j = 0; j < nodes[i].degree; j++) {
+            nodes[i].connection[j].weight /= *distance;
         }
     }
 }
-void combined_effect(struct node *node, int n_node, double *transmission_rate, double *facemask, double *distance) {
+void combined_effect(struct node *nodes, int n_node, double *transmission_rate, double *facemask, double *distance) {
     calc_transmission_with_facemasks(facemask, transmission_rate);
-    calc_weight_with_social_distancing(node, n_node, distance);
+    calc_weight_with_social_distancing(nodes, n_node, distance);
 }
