@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "personsArray.h"
 
-void test_input(FILE *f, struct node *nodes, int n_nodes, int time) {
+void create_graphviz_input(FILE *f, struct node *nodes, int n_nodes, int time) {
     fprintf(f, "graph epidemic_network_day_%d {\n", time + 1);
     fprintf(f,
     "    graph [\n"
@@ -49,9 +49,9 @@ void test_input(FILE *f, struct node *nodes, int n_nodes, int time) {
     }
     for (int i = 0; i < n_nodes; i++) {
         for (int j = 0; j < nodes[i].degree; j++) {
-            if (nodes[i].node_id < nodes[i].connection[j].node_id) {
-                fprintf(f, "p%d -- p%d[xlabel = \"%d\"]\n", nodes[i].node_id, nodes[i].connection[j].node_id,
-                nodes[i].connection[j].weight);
+            if (nodes[i].node_id < nodes[i].edges[j].node_id) {
+                fprintf(f, "p%d -- p%d[xlabel = \"%d\"]\n", nodes[i].node_id, nodes[i].edges[j].node_id,
+                nodes[i].edges[j].weight);
             }
         }
     }

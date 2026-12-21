@@ -25,8 +25,8 @@ int main() {
 
     //printf("duration of the prediction\n");
     //scanf(" %d", &duration);
-
-    FILE *f = fopen("inputFiles/with_initial_infected/network_10_200nodes.csv", "r");
+    //inputFiles/with_initial_infected/network_10_200nodes.csv
+    FILE *f = fopen("inputFiles/with_initial_infected/network_02_35nodes.csv", "r");
     if (f == NULL) {
         exit(1);
     }
@@ -35,9 +35,9 @@ int main() {
     fscanf(f, "%d, %d\n", &n_node, &n_edges);
     struct node *nodes = scv_scan(f, n_node, n_edges);
 
-    double infected_pro[n_node];
+    double infected_probability[n_node];
 
-    calc_of_prediction(lambda, nodes, n_node, transmission_rate, infected_pro, incubation_rate, recovery_rate, duration);
+    simulate_day(lambda, nodes, n_node, transmission_rate, infected_probability, incubation_rate, recovery_rate, duration);
     int day_count;
     int max = maxima_of_infected_individuals(&day_count, duration);
 
@@ -78,7 +78,7 @@ int main() {
         //printf("duration of the prediction\n");
         //scanf(" %d", &duration);
 
-        FILE *f1 = fopen("inputFiles/with_initial_infected/network_10_200nodes.csv", "r");
+        FILE *f1 = fopen("inputFiles/with_initial_infected/network_02_35nodes.csv", "r");
         if (f1 == NULL) {
             exit(1);
         }
@@ -87,9 +87,9 @@ int main() {
         fscanf(f1, "%d, %d\n", &n_node, &n_edges);
         struct node *nodes1 = scv_scan(f1, n_node, n_edges);
 
-        double infected_pro1[n_node];
+        double infected_probability1[n_node];
         read_if_preventive_measures_are_used(&facemask, &distance, nodes1, n_node, &transmission_rate);
-        calc_of_prediction(lambda, nodes1, n_node, transmission_rate, infected_pro1, incubation_rate, recovery_rate, duration);
+        simulate_day(lambda, nodes1, n_node, transmission_rate, infected_probability1, incubation_rate, recovery_rate, duration);
         int day_count1;
         int max1 = maxima_of_infected_individuals(&day_count1, duration);
 
@@ -117,14 +117,14 @@ int main() {
         system("start outputFiles/epidemic.gif");
 
         for (int i = 0; i < n_node; i++) {
-            free(nodes1[i].connection);
+            free(nodes1[i].edges);
         }
         free(nodes1);
         fclose(f1);
         fclose(fa1);
     }
     for (int i = 0; i < n_node; i++) {
-        free(nodes[i].connection);
+        free(nodes[i].edges);
     }
     free(nodes);
     fclose(f);

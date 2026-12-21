@@ -71,7 +71,7 @@ void calc_weight_with_social_distancing(struct node *nodes, int n_node, double *
     //skal lige kigges på igen
     for (int i = 0; i < n_node; i++) {
         for (int j = 0; j < nodes[i].degree; j++) {
-            nodes[i].connection[j].weight /= *distance;
+            nodes[i].edges[j].weight /= *distance;
         }
     }
 }

@@ -20,10 +20,10 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
         nodes[i].strength = 0;
         nodes[i].state = susceptible;
         nodes[i].current_day = 0;
-        nodes[i].connection = malloc(sizeof(struct connection) * 10);
-        if (nodes[i].connection == NULL) {
+        nodes[i].edges = malloc(sizeof(struct edge) * 10);
+        if (nodes[i].edges == NULL) {
             for (int j = 0; j < i; j++) {
-                free(nodes[j].connection);
+                free(nodes[j].edges);
             }
             free(nodes);
             fclose(f);
@@ -44,10 +44,10 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
     int infection_chance_id;
 
     if (strcmp(line, "\n") == 0) {
-        printf("type if you want infected specific id or random with 1 for specific value and 0 for random\n");
+        printf("choose how to proceed with initially infected individuals (0 = pick a number of infected individuals, IDs chosen randomly, 1 = Pick IDs manually)\n");
         scanf(" %d", &specific_id);
         if (specific_id == 0) {
-            printf("select range of random numbers\n");
+            printf("select number of initially infected people\n");
             int range;
             scanf(" %d", &range);
             if (range < 1 || range > n_node) {
@@ -72,7 +72,7 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
                 } else if (employee_id >= 1 && employee_id <= n_node) {
                     nodes[employee_id - 1].state = infected;
                 }
-                printf("for exit set employee id to 0\n");
+                printf("finish list by setting employee id to 0\n");
             } while (index != 1);
         }
     }
@@ -94,7 +94,7 @@ struct node *scv_scan(FILE *f, int n_node, int n_edges) {
     fgets(buffer, sizeof(buffer), f);
 
     int node1, node2, weight;
-    struct edge *edge;
+
 
     // overvej at fjerne det
     for (int i = 0; i < n_edges; i++) {
@@ -113,15 +113,15 @@ void add_connection(struct node *nodes, int node1, int node2, int weight) {
     int i = nodes[a].degree;
 
 
-    nodes[a].connection[i].node_id = node2;
-    nodes[a].connection[i].weight = weight;
+    nodes[a].edges[i].node_id = node2;
+    nodes[a].edges[i].weight = weight;
     nodes[a].degree++;
     nodes[a].strength += weight;
 
     i = nodes[b].degree;
 
-    nodes[b].connection[i].node_id = node1;
-    nodes[b].connection[i].weight = weight;
+    nodes[b].edges[i].node_id = node1;
+    nodes[b].edges[i].weight = weight;
     nodes[b].degree++;
     nodes[b].strength += weight;
 }
