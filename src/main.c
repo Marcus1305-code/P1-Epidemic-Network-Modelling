@@ -26,7 +26,7 @@ int main() {
     //printf("duration of the prediction\n");
     //scanf(" %d", &duration);
 
-    FILE *f = fopen("inputFiles/network_10_50nodes.csv", "r");
+    FILE *f = fopen("inputFiles/with_initial_infected/network_10_200nodes.csv", "r");
     if (f == NULL) {
         exit(1);
     }
@@ -78,7 +78,7 @@ int main() {
         //printf("duration of the prediction\n");
         //scanf(" %d", &duration);
 
-        FILE *f1 = fopen("inputFiles/network_10_50nodes.csv", "r");
+        FILE *f1 = fopen("inputFiles/with_initial_infected/network_10_200nodes.csv", "r");
         if (f1 == NULL) {
             exit(1);
         }
