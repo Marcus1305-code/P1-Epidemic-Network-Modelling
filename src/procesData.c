@@ -12,7 +12,7 @@ void state_counter(int n_node, struct node *nodes, int *susceptible_count, int *
                     int *infection_count, int *recovered_count, int timet);
 void simulate_day(double lambda, struct node *nodes, int n_node,
                           double transmission_rate, double infected_probability[], int incubation_rate, int recovery_rate, int duration) {
-    FILE *fpw = fopen("outputFiles/chatgpt_data.txt", "w");
+    FILE *fpw = fopen("outputFiles/seir_model_data.txt", "w");
     if (fpw == NULL) {
         exit(1);
     }
@@ -123,7 +123,7 @@ void state_counter(int n_node, struct node *nodes, int *susceptible_count, int *
 }
 
 int maxima_of_infected_individuals(int *day_count, int duration) {
-    FILE *f = fopen("outputFiles/chatgpt_data.txt", "r");
+    FILE *f = fopen("outputFiles/seir_model_data.txt", "r");
     int sus[duration];
     int exp[duration];
     int inf[duration];
